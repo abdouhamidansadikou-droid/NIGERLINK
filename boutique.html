@@ -1,0 +1,445 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Boutique - NIGERLINK</title>
+  <meta name="description" content="Découvrez les boutiques et produits du Niger sur NIGERLINK.">
+  <meta name="theme-color" content="#172D49">
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <header>
+    <h1>NIGERLINK</h1>
+    <p>La marketplace du commerce nigérien.</p>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <h2>La Boutique NIGERLINK</h2>
+      <p>Découvrez les produits et les boutiques disponibles au Niger.</p>
+
+      <div class="search-box">
+        <input type="text" id="shopSearch"
+          placeholder="Rechercher une boutique, une activité...">
+        <button type="button" id="shopSearchButton">Rechercher</button>
+      </div>
+    </section>
+
+    <section class="business-card">
+      <h2>Espace professionnel</h2>
+      <p>Consultez vos messages et vos avantages NIGERLINK.</p>
+      <a href="espace-boutique.html">
+        <button type="button">Accéder à mon espace boutique</button>
+      </a>
+    </section>
+
+    <section class="filter-section">
+      <h2>Filtrer par ville</h2>
+      <select id="shopCityFilter">
+        <option value="">Toutes les villes</option>
+        <option value="Niamey">Niamey</option>
+        <option value="Tahoua">Tahoua</option>
+        <option value="Maradi">Maradi</option>
+        <option value="Zinder">Zinder</option>
+        <option value="Agadez">Agadez</option>
+        <option value="Dosso">Dosso</option>
+        <option value="Tillabéri">Tillabéri</option>
+        <option value="Diffa">Diffa</option>
+      </select>
+    </section>
+
+    <section>
+      <h2>Boutiques à découvrir</h2>
+
+      <div class="business-list" id="shopList">
+
+        <article class="business-card"
+          data-name="mode enfants tahoua vêtements accessoires"
+          data-city="Tahoua">
+
+          <h3>Mode Enfants</h3>
+          <p>Vêtements et accessoires pour enfants.</p>
+          <span>Tahoua</span>
+          <p><button type="button" onclick="alert('Cette fiche de démonstration sera bientôt disponible.')">Voir la boutique</button></p>
+        </article>
+
+        <article class="business-card"
+          data-name="electronique plus niamey téléphones accessoires"
+          data-city="Niamey">
+
+          <h3>Électronique Plus</h3>
+          <p>Téléphones et accessoires électroniques.</p>
+          <span>Niamey</span>
+          <p><button type="button" onclick="alert('Cette fiche de démonstration sera bientôt disponible.')">Voir la boutique</button></p>
+        </article>
+
+        <article class="business-card"
+          data-name="les delices maradi restauration alimentation"
+          data-city="Maradi">
+
+          <h3>Les Délices</h3>
+          <p>Produits alimentaires et restauration.</p>
+          <span>Maradi</span>
+          <p><button type="button" onclick="alert('Cette fiche de démonstration sera bientôt disponible.')">Voir la boutique</button></p>
+        </article>
+
+        <article class="business-card"
+          data-name="maison moderne zinder maison équipements"
+          data-city="Zinder">
+
+          <h3>Maison Moderne</h3>
+          <p>Articles et équipements pour la maison.</p>
+          <span>Zinder</span>
+          <p><button type="button" onclick="alert('Cette fiche de démonstration sera bientôt disponible.')">Voir la boutique</button></p>
+        </article>
+
+      </div>
+
+      <p id="shopEmpty" hidden>Aucune boutique trouvée.</p>
+    </section>
+
+    <section>
+      <h2>Mes abonnements</h2>
+      <p class="section-note">Retrouvez les boutiques que vous suivez.</p>
+
+      <div class="business-list" id="myShopSubscriptions">
+        <p class="empty-section">Vous ne suivez encore aucune boutique.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="bottom-nav">
+
+    <a href="index.html">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none"
+        stroke="currentColor" stroke-width="2">
+        <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/>
+      </svg>
+      <span>Accueil</span>
+    </a>
+
+    <a href="index.html#categories">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none"
+        stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="m16 16 5 5"/>
+      </svg>
+      <span>Explorer</span>
+    </a>
+
+    <a href="boutique.html">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none"
+        stroke="currentColor" stroke-width="2">
+        <path d="M3 9h18l-2 12H5L3 9z"/>
+        <path d="M3 9 6 3h12l3 6M9 9a3 3 0 0 0 6 0"/>
+      </svg>
+      <span>Boutique</span>
+    </a>
+
+    <a href="decouvrir.html">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none"
+        stroke="currentColor" stroke-width="2">
+        <path d="M4 4h16v16H4z"/>
+        <path d="M8 8h8M8 12h8M8 16h5"/>
+      </svg>
+      <span>Découvrir</span>
+    </a>
+
+    <a href="inscription.html">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none"
+        stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="8" r="4"/>
+        <path d="M4 21a8 8 0 0 1 16 0"/>
+      </svg>
+      <span>Mon compte</span>
+    </a>
+
+  </nav>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+      const shopSearch = document.getElementById("shopSearch");
+      const searchButton = document.getElementById("shopSearchButton");
+      const shopCityFilter = document.getElementById("shopCityFilter");
+      const shopList = document.getElementById("shopList");
+      const shopEmpty = document.getElementById("shopEmpty");
+      const subscriptionsList =
+        document.getElementById("myShopSubscriptions");
+
+      const SUBSCRIPTIONS_KEY = "nigerlink_subscriptions";
+      const REPORTS_KEY = "nigerlink_reports";
+
+      let approvedShops = [];
+
+      function readStorage(key) {
+        try {
+          const data = JSON.parse(localStorage.getItem(key) || "[]");
+          return Array.isArray(data) ? data : [];
+        } catch (error) {
+          return [];
+        }
+      }
+
+      function getShopId(shop) {
+        return String(shop.id || shop.businessName || "");
+      }
+
+      function getSubscriptions() {
+        return readStorage(SUBSCRIPTIONS_KEY);
+      }
+
+      function isFollowing(shop) {
+        return getSubscriptions().some(
+          sub => String(sub.id) === getShopId(shop)
+        );
+      }
+
+      function getFollowerCount(shop) {
+        return getSubscriptions().filter(
+          sub => String(sub.id) === getShopId(shop)
+        ).length;
+      }
+
+      function createShopCard(shop) {
+        const card = document.createElement("article");
+        card.className = "business-card approved-shop";
+
+        card.dataset.name = (
+          (shop.businessName || "") + " " +
+          (shop.city || "") + " " +
+          (shop.businessType || "") + " " +
+          (shop.description || "")
+        ).toLowerCase();
+
+        card.dataset.city = shop.city || "";
+
+        const title = document.createElement("h3");
+        title.textContent = shop.businessName || "Boutique";
+
+        const description = document.createElement("p");
+        description.textContent =
+          shop.description || shop.businessType || "Commerce";
+
+        const city = document.createElement("span");
+        city.textContent = shop.city || "Ville non précisée";
+
+        const count = document.createElement("p");
+        count.className = "follow-count";
+        count.textContent = getFollowerCount(shop) + " abonné(s)";
+
+        const actions = document.createElement("div");
+        actions.className = "business-actions";
+
+        const follow = document.createElement("button");
+        follow.className = "follow-button";
+
+        function updateFollowButton() {
+          const following = isFollowing(shop);
+          follow.textContent = following ? "✓ Abonné" : "S'abonner";
+          follow.classList.toggle("following", following);
+        }
+
+        updateFollowButton();
+
+        follow.addEventListener("click", function () {
+          toggleFollow(shop);
+        });
+
+        const details = document.createElement("a");
+        details.className = "details-button";
+        details.href = "fiche-boutique.html?id=" +
+          encodeURIComponent(getShopId(shop));
+        details.textContent = "Voir la boutique";
+
+        const share = document.createElement("button");
+        share.className = "share-button";
+        share.textContent = "Partager";
+
+        share.addEventListener("click", function () {
+          const url = new URL(details.href, window.location.href).href;
+          const message = "Découvrez " + (shop.businessName || "cette boutique") +
+            " sur NIGERLINK : " + url;
+
+          window.open(
+            "https://wa.me/?text=" + encodeURIComponent(message),
+            "_blank"
+          );
+        });
+
+        const report = document.createElement("button");
+        report.className = "report-button";
+        report.textContent = "Signaler";
+
+        report.addEventListener("click", function () {
+          const reason = prompt(
+            "Pourquoi souhaitez-vous signaler cette boutique ?"
+          );
+
+          if (!reason || !reason.trim()) return;
+
+          const reports = readStorage(REPORTS_KEY);
+
+          reports.push({
+            businessId: getShopId(shop),
+            businessName: shop.businessName || "Boutique",
+            reason: reason.trim(),
+            date: new Date().toISOString(),
+            status: "En attente"
+          });
+
+          localStorage.setItem(REPORTS_KEY, JSON.stringify(reports));
+
+          alert("Signalement enregistré sur cet appareil.");
+        });
+
+        actions.append(follow, details, share, report);
+        card.append(title, description, city, count, actions);
+
+        return card;
+      }
+
+      function toggleFollow(shop) {
+        const subscriptions = getSubscriptions();
+        const id = getShopId(shop);
+
+        const index = subscriptions.findIndex(
+          sub => String(sub.id) === id
+        );
+
+        if (index >= 0) {
+          subscriptions.splice(index, 1);
+        } else {
+          subscriptions.push({
+            id: id,
+            businessName: shop.businessName || "Boutique",
+            city: shop.city || "",
+            date: new Date().toISOString()
+          });
+        }
+
+        localStorage.setItem(
+          SUBSCRIPTIONS_KEY,
+          JSON.stringify(subscriptions)
+        );
+
+        renderAll();
+      }
+
+      function loadShops() {
+        const requests = readStorage("nigerlink_requests");
+
+        approvedShops = requests.filter(
+          shop => shop.status === "Validée"
+        );
+
+        document.querySelectorAll(".approved-shop").forEach(card => {
+          card.remove();
+        });
+
+        approvedShops.forEach(shop => {
+          shopList.appendChild(createShopCard(shop));
+        });
+
+        filterShops();
+      }
+
+      function filterShops() {
+        const query = shopSearch.value.trim().toLowerCase();
+        const city = shopCityFilter.value.toLowerCase();
+
+        const cards = shopList.querySelectorAll(".business-card");
+        let count = 0;
+
+        cards.forEach(card => {
+          const name = (card.dataset.name || "").toLowerCase();
+          const cardCity = (card.dataset.city || "").toLowerCase();
+
+          const visible =
+            name.includes(query) &&
+            (city === "" || cardCity === city);
+
+          card.hidden = !visible;
+
+          if (visible) count++;
+        });
+
+        shopEmpty.hidden = count !== 0;
+      }
+
+      function renderSubscriptions() {
+        subscriptionsList.innerHTML = "";
+
+        const subscriptions = getSubscriptions();
+
+        const followed = subscriptions.map(sub =>
+          approvedShops.find(
+            shop => getShopId(shop) === String(sub.id)
+          )
+        ).filter(Boolean);
+
+        if (followed.length === 0) {
+          subscriptionsList.innerHTML =
+            '<p class="empty-section">Vous ne suivez encore aucune boutique.</p>';
+          return;
+        }
+
+        followed.forEach(shop => {
+          subscriptionsList.appendChild(createShopCard(shop));
+        });
+      }
+
+      function renderAll() {
+        loadShops();
+        renderSubscriptions();
+      }
+
+      shopSearch.addEventListener("input", filterShops);
+      shopCityFilter.addEventListener("change", filterShops);
+
+      searchButton.addEventListener("click", function () {
+        filterShops();
+        document.querySelector("h2").scrollIntoView({
+          behavior: "smooth"
+        });
+      });
+
+      window.addEventListener("storage", function (event) {
+        if (
+          event.key === "nigerlink_requests" ||
+          event.key === SUBSCRIPTIONS_KEY
+        ) {
+          renderAll();
+        }
+      });
+
+      renderAll();
+
+    });
+  </script>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+          .catch(error => {
+            console.error("Erreur Service Worker :", error);
+          });
+      });
+    }
+  </script>
+
+</body>
+</html>
+

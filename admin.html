@@ -1,0 +1,463 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Administration de la plateforme NIGERLINK.">
+  <meta name="theme-color" content="#172D49">
+
+  <title>Administration | NIGERLINK</title>
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .admin-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 15px 10px;
+      border-radius: 12px;
+      text-align: center;
+      border: 1px solid #EDF0F4;
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 24px;
+      color: var(--blue);
+    }
+
+    .stat-card small {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .request-card {
+      background: white;
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      border: 1px solid #EDF0F4;
+    }
+
+    .request-card h3 {
+      color: var(--blue);
+      margin-top: 0;
+    }
+
+    .request-card p {
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .status {
+      font-size: 12px;
+      font-weight: bold;
+      color: #775600;
+    }
+
+    .admin-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 15px;
+    }
+
+    .admin-actions button {
+      flex: 1;
+      padding: 11px 5px;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .approve {
+      background: #DDF5E5;
+      color: #176B36;
+    }
+
+    .reject {
+      background: #FCE2E2;
+      color: #A52222;
+    }
+
+    .delete {
+      background: #E9EDF2;
+      color: var(--blue);
+    }
+
+    .empty-admin {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .communication-link {
+      display: block;
+      background: var(--blue);
+      color: white;
+      text-decoration: none;
+      padding: 17px;
+      border-radius: 12px;
+      margin: 20px 0;
+    }
+
+    .communication-link strong {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .communication-link span {
+      font-size: 12px;
+      opacity: .85;
+    }
+
+    .communication-link:active {
+      opacity: .85;
+    }
+
+    .admin-notice {
+      background: #FFF5D8;
+      color: #775600;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      line-height: 1.5;
+      margin: 15px 0;
+    }
+
+    .admin-error {
+      background: #FCE2E2;
+      color: #A52222;
+      padding: 14px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 360px) {
+      .admin-stats {
+        gap: 6px;
+      }
+
+      .stat-card {
+        padding: 12px 5px;
+      }
+
+      .stat-card strong {
+        font-size: 20px;
+      }
+
+      .admin-actions {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="header">
+    <a class="logo" href="index.html">NIGER<span>LINK</span></a>
+    <p>Espace d'administration</p>
+  </header>
+
+  <main class="container">
+
+    <section class="welcome">
+      <p class="eyebrow">TABLEAU DE BORD</p>
+      <h1>Administration NIGERLINK</h1>
+      <p>Suivez les demandes d'inscription des professionnels.</p>
+    </section>
+
+    <div class="admin-notice">
+      Version de développement : les données sont enregistrées
+      uniquement dans le stockage local de cet appareil.
+      Cet espace n'est pas encore protégé par une authentification.
+    </div>
+
+    <a class="communication-link" href="admin-communication.html">
+      <strong>Messagerie et récompenses →</strong>
+      <span>Communication avec les boutiques, offres gratuites et gestion des échanges.</span>
+    </a>
+
+    <div class="admin-stats">
+      <div class="stat-card">
+        <strong id="totalCount">0</strong>
+        <small>Total</small>
+      </div>
+
+      <div class="stat-card">
+        <strong id="pendingCount">0</strong>
+        <small>En attente</small>
+      </div>
+
+      <div class="stat-card">
+        <strong id="approvedCount">0</strong>
+        <small>Validées</small>
+      </div>
+    </div>
+
+    <div class="admin-header">
+      <h2>Demandes reçues</h2>
+      <button type="button" id="refreshButton">Actualiser</button>
+    </div>
+
+    <div id="adminError" class="admin-error" hidden></div>
+    <div id="requestsList"></div>
+
+  </main>
+
+  <script>
+    const STORAGE_KEY = "nigerlink_requests";
+
+    const list = document.getElementById("requestsList");
+    const errorBox = document.getElementById("adminError");
+
+    function getRequests() {
+      try {
+        const data = JSON.parse(
+          localStorage.getItem(STORAGE_KEY) || "[]"
+        );
+
+        return Array.isArray(data) ? data : [];
+      } catch (error) {
+        showError("Impossible de lire les demandes enregistrées.");
+        return [];
+      }
+    }
+
+    function saveRequests(requests) {
+      try {
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify(requests)
+        );
+
+        return true;
+      } catch (error) {
+        showError("Impossible d'enregistrer les modifications.");
+        return false;
+      }
+    }
+
+    function showError(message) {
+      errorBox.textContent = message;
+      errorBox.hidden = false;
+    }
+
+    function clearError() {
+      errorBox.textContent = "";
+      errorBox.hidden = true;
+    }
+
+    function createElement(tag, className, content) {
+      const element = document.createElement(tag);
+
+      if (className) {
+        element.className = className;
+      }
+
+      if (content !== undefined) {
+        element.textContent = content;
+      }
+
+      return element;
+    }
+
+    function loadRequests() {
+      clearError();
+
+      const requests = getRequests();
+
+      const pending = requests.filter(
+        item => item.status === "En attente"
+      ).length;
+
+      const approved = requests.filter(
+        item => item.status === "Validée"
+      ).length;
+
+      document.getElementById("totalCount").textContent =
+        requests.length;
+
+      document.getElementById("pendingCount").textContent =
+        pending;
+
+      document.getElementById("approvedCount").textContent =
+        approved;
+
+      list.replaceChildren();
+
+      if (requests.length === 0) {
+        list.appendChild(
+          createElement(
+            "div",
+            "empty-admin",
+            "Aucune demande d'inscription pour le moment."
+          )
+        );
+
+        return;
+      }
+
+      requests.forEach(function(item) {
+        const card = createElement("article", "request-card");
+
+        const title = createElement(
+          "h3",
+          "",
+          item.businessName || "Activité sans nom"
+        );
+
+        const details = createElement("p");
+
+        details.textContent =
+          "Responsable : " + (item.ownerName || "Non renseigné") +
+          "\nActivité : " + (item.businessType || "Non renseignée") +
+          "\nVille : " + (item.city || "Non renseignée") +
+          "\nTéléphone : " + (item.phone || "Non renseigné") +
+          "\nDescription : " + (item.description || "Aucune description") +
+          "\nDate : " + (item.date || "Non renseignée");
+
+        details.style.whiteSpace = "pre-line";
+
+        const status = createElement(
+          "p",
+          "status",
+          "Statut : " + (item.status || "En attente")
+        );
+
+        card.append(title, details, status);
+
+        const actions = createElement("div", "admin-actions");
+
+        if (item.status === "En attente") {
+          const approve = createElement(
+            "button",
+            "approve",
+            "Valider"
+          );
+
+          approve.type = "button";
+
+          approve.addEventListener("click", function() {
+            updateStatus(item.id, "Validée");
+          });
+
+          const reject = createElement(
+            "button",
+            "reject",
+            "Refuser"
+          );
+
+          reject.type = "button";
+
+          reject.addEventListener("click", function() {
+            updateStatus(item.id, "Refusée");
+          });
+
+          actions.append(approve, reject);
+        }
+
+        const remove = createElement(
+          "button",
+          "delete",
+          "Supprimer"
+        );
+
+        remove.type = "button";
+
+        remove.addEventListener("click", function() {
+          deleteRequest(item.id);
+        });
+
+        actions.appendChild(remove);
+        card.appendChild(actions);
+        list.appendChild(card);
+      });
+    }
+
+    function updateStatus(id, newStatus) {
+      const requests = getRequests();
+
+      const updated = requests.map(function(item) {
+        if (item.id === id) {
+          return {
+            ...item,
+            status: newStatus
+          };
+        }
+
+        return item;
+      });
+
+      if (saveRequests(updated)) {
+        loadRequests();
+      }
+    }
+
+    function deleteRequest(id) {
+      const confirmed = confirm(
+        "Voulez-vous vraiment supprimer cette demande ?"
+      );
+
+      if (!confirmed) return;
+
+      const requests = getRequests();
+
+      const updated = requests.filter(
+        item => item.id !== id
+      );
+
+      if (saveRequests(updated)) {
+        loadRequests();
+      }
+    }
+
+    document.getElementById("refreshButton")
+      .addEventListener("click", loadRequests);
+
+    window.addEventListener("storage", function(event) {
+      if (event.key === STORAGE_KEY) {
+        loadRequests();
+      }
+    });
+
+    loadRequests();
+  </script>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function() {
+        navigator.serviceWorker.register("./service-worker.js")
+          .catch(function(error) {
+            console.error("Erreur Service Worker :", error);
+          });
+      });
+    }
+  </script>
+
+</body>
+</html>
+

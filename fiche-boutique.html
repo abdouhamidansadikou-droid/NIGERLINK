@@ -1,0 +1,411 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Découvrez les informations et les produits des boutiques sur NIGERLINK.">
+  <meta name="theme-color" content="#172D49">
+
+  <title>Fiche boutique | NIGERLINK</title>
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    .product-image {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+      margin-bottom: 12px;
+      background: #F8F9FB;
+    }
+
+    .product-card {
+      overflow: hidden;
+    }
+
+    .product-price {
+      display: block;
+      margin-top: 10px;
+      font-weight: 700;
+      color: #172D49;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>NIGERLINK</h1>
+    <p>Le commerce nigérien, connecté.</p>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <p class="section-note">BOUTIQUE PROFESSIONNELLE</p>
+      <h2 id="shopName">Chargement...</h2>
+      <p id="shopCity"></p>
+      <div id="shopBadge"></div>
+
+      <p class="follow-count" id="followerCount"></p>
+
+      <div class="business-actions">
+        <button type="button" id="followButton" class="follow-button">
+          S'abonner
+        </button>
+
+        <button type="button" id="shareButton" class="share-button">
+          Partager
+        </button>
+      </div>
+    </section>
+
+    <section class="business-card">
+      <h2>Informations sur la boutique</h2>
+
+      <p><strong>Activité :</strong> <span id="businessType"></span></p>
+
+      <p><strong>Description :</strong></p>
+      <p id="description"></p>
+
+      <p id="ownerVisibility" class="section-note">
+        Les coordonnées du responsable sont réservées aux membres connectés.
+      </p>
+    </section>
+
+    <section>
+      <h2>Produits disponibles</h2>
+      <p class="section-note">
+        Découvrez les produits proposés par cette boutique.
+      </p>
+
+      <div id="shopProducts" class="product-list">
+        <p class="empty-section">Aucun produit publié pour le moment.</p>
+      </div>
+    </section>
+
+    <section class="business-card">
+      <h2>Contacter la boutique</h2>
+      <p>
+        Pour contacter directement ce professionnel, connectez-vous à votre
+        compte NIGERLINK.
+      </p>
+      <a href="inscription.html">
+        <button type="button">Accéder à mon compte</button>
+      </a>
+    </section>
+
+    <section>
+      <button type="button" id="reportButton" class="report-button">
+        Signaler cette boutique
+      </button>
+    </section>
+
+    <p><a href="boutique.html">← Retour aux boutiques</a></p>
+
+    <p id="errorMessage" hidden>
+      Cette boutique est introuvable ou n'est pas disponible.
+    </p>
+
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+      const params = new URLSearchParams(window.location.search);
+      const shopId = params.get("id");
+
+      const SUBSCRIPTIONS_KEY = "nigerlink_subscriptions";
+      const REPORTS_KEY = "nigerlink_reports";
+      const PRODUCTS_KEY = "nigerlink_products";
+
+      function readStorage(key) {
+        try {
+          const data = JSON.parse(localStorage.getItem(key) || "[]");
+          return Array.isArray(data) ? data : [];
+        } catch (error) {
+          return [];
+        }
+      }
+
+      const shops = readStorage("nigerlink_requests");
+
+      const shop = shops.find(item =>
+        String(item.id) === String(shopId) &&
+        item.status === "Validée"
+      );
+
+      if (!shop) {
+        document.querySelector("main").hidden = true;
+        document.getElementById("errorMessage").hidden = false;
+        return;
+      }
+
+      function getShopId() {
+        return String(shop.id || shop.businessName || "");
+      }
+
+      function getSubscriptions() {
+        return readStorage(SUBSCRIPTIONS_KEY);
+      }
+
+      function isFollowing() {
+        return getSubscriptions().some(
+          sub => String(sub.id) === getShopId()
+        );
+      }
+
+      function updateFollowButton() {
+        const subscriptions = getSubscriptions();
+
+        const count = subscriptions.filter(
+          sub => String(sub.id) === getShopId()
+        ).length;
+
+        document.getElementById("followerCount").textContent =
+          count + " abonné(s)";
+
+        const button = document.getElementById("followButton");
+
+        button.textContent = isFollowing()
+          ? "✓ Abonné"
+          : "S'abonner";
+
+        button.classList.toggle("following", isFollowing());
+      }
+
+      document.getElementById("shopName").textContent =
+        shop.businessName || "Boutique";
+
+      document.getElementById("shopCity").textContent =
+        shop.city || "Ville non précisée";
+
+      document.getElementById("businessType").textContent =
+        shop.businessType || "Non précisée";
+
+      document.getElementById("description").textContent =
+        shop.description || "Aucune description disponible.";
+
+      const certification = (
+        shop.certificationStatus ||
+        shop.verificationStatus ||
+        shop.certification ||
+        ""
+      ).toString().toLowerCase();
+
+      const badge = document.getElementById("shopBadge");
+
+      if (certification.includes("certifi")) {
+        badge.textContent = "✓ Boutique certifiée";
+        badge.className = "trust-badge";
+      } else if (
+        certification.includes("identifi") ||
+        shop.phoneVerified === true ||
+        shop.verified === true
+      ) {
+        badge.textContent = "✓ Boutique identifiée";
+        badge.className = "trust-badge";
+      }
+
+      document.title =
+        (shop.businessName || "Boutique") + " | NIGERLINK";
+
+      document.getElementById("followButton")
+        .addEventListener("click", function () {
+
+          const subscriptions = getSubscriptions();
+
+          const index = subscriptions.findIndex(
+            sub => String(sub.id) === getShopId()
+          );
+
+          if (index >= 0) {
+            subscriptions.splice(index, 1);
+          } else {
+            subscriptions.push({
+              id: getShopId(),
+              businessName: shop.businessName || "Boutique",
+              city: shop.city || "",
+              date: new Date().toISOString()
+            });
+          }
+
+          try {
+            localStorage.setItem(
+              SUBSCRIPTIONS_KEY,
+              JSON.stringify(subscriptions)
+            );
+
+            updateFollowButton();
+          } catch (error) {
+            alert("Impossible d'enregistrer cet abonnement.");
+          }
+        });
+
+      document.getElementById("shareButton")
+        .addEventListener("click", function () {
+
+          const url = window.location.href;
+
+          const message =
+            "Découvrez " + (shop.businessName || "cette boutique") +
+            " sur NIGERLINK : " + url;
+
+          window.open(
+            "https://wa.me/?text=" + encodeURIComponent(message),
+            "_blank"
+          );
+        });
+
+      function loadProducts() {
+
+        const products = readStorage(PRODUCTS_KEY);
+
+        const shopProducts = products.filter(product => {
+
+          const productShopId =
+            product.shopId || product.businessId || product.shop_id;
+
+          const productShopName =
+            product.businessName || product.shopName;
+
+          const belongsToShop =
+            String(productShopId || "") === getShopId() ||
+            (
+              !productShopId &&
+              productShopName === shop.businessName
+            );
+
+          const isPublished =
+            !product.status || product.status === "Publié";
+
+          return belongsToShop && isPublished;
+        });
+
+        const container = document.getElementById("shopProducts");
+        container.innerHTML = "";
+
+        if (shopProducts.length === 0) {
+          const empty = document.createElement("p");
+          empty.className = "empty-section";
+          empty.textContent = "Aucun produit publié pour le moment.";
+          container.appendChild(empty);
+          return;
+        }
+
+        shopProducts.forEach(product => {
+
+          const card = document.createElement("article");
+          card.className = "product-card";
+
+          // Photo du produit
+          if (product.image) {
+            const image = document.createElement("img");
+
+            image.className = "product-image";
+            image.src = product.image;
+            image.alt = product.name || "Photo du produit";
+            image.loading = "lazy";
+
+            card.appendChild(image);
+          }
+
+          // Nom
+          const title = document.createElement("h3");
+          title.textContent =
+            product.name || product.productName || "Produit";
+
+          // Description
+          const description = document.createElement("p");
+          description.textContent = product.description || "";
+
+          // Prix
+          const price = document.createElement("span");
+          price.className = "product-price";
+
+          if (
+            product.price !== undefined &&
+            product.price !== null &&
+            product.price !== ""
+          ) {
+            const numericPrice = Number(product.price);
+
+            price.textContent = Number.isFinite(numericPrice)
+              ? numericPrice.toLocaleString("fr-FR") + " FCFA"
+              : product.price + " FCFA";
+          } else {
+            price.textContent = "Prix à demander";
+          }
+
+          card.append(title, description, price);
+          container.appendChild(card);
+        });
+      }
+
+      document.getElementById("reportButton")
+        .addEventListener("click", function () {
+
+          const reason = prompt(
+            "Pourquoi souhaitez-vous signaler cette boutique ?"
+          );
+
+          if (!reason || !reason.trim()) return;
+
+          const reports = readStorage(REPORTS_KEY);
+
+          reports.push({
+            businessId: getShopId(),
+            businessName: shop.businessName || "Boutique",
+            reason: reason.trim(),
+            date: new Date().toISOString(),
+            status: "En attente"
+          });
+
+          try {
+            localStorage.setItem(
+              REPORTS_KEY,
+              JSON.stringify(reports)
+            );
+
+            alert("Votre signalement a été enregistré sur cet appareil.");
+          } catch (error) {
+            alert("Impossible d'enregistrer le signalement.");
+          }
+        });
+
+      updateFollowButton();
+      loadProducts();
+
+      window.addEventListener("storage", function (event) {
+        if (event.key === SUBSCRIPTIONS_KEY) {
+          updateFollowButton();
+        }
+
+        if (event.key === PRODUCTS_KEY) {
+          loadProducts();
+        }
+      });
+
+    });
+  </script>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+          .catch(error => {
+            console.error("Erreur Service Worker :", error);
+          });
+      });
+    }
+  </script>
+
+</body>
+</html>
+

@@ -1,0 +1,819 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#172D49">
+  <meta name="description" content="Gestion des communications et récompenses professionnelles NIGERLINK.">
+  <title>Communication | NIGERLINK</title>
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+
+  <style>
+    :root {
+      --blue: #172D49;
+      --yellow: #FFC928;
+      --red: #E53935;
+      --background: #F8F9FB;
+      --text: #263445;
+      --muted: #718096;
+      --border: #E5EAF0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--background);
+      color: var(--text);
+    }
+
+    header {
+      background: var(--blue);
+      color: white;
+      padding: 20px;
+    }
+
+    header a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    header h1 {
+      margin: 15px 0 5px;
+      font-size: 23px;
+    }
+
+    header p {
+      margin: 0;
+      font-size: 13px;
+      opacity: .85;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 18px;
+    }
+
+    .notice {
+      background: #FFF4D2;
+      border: 1px solid #F2D77E;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tabs button {
+      flex: 1;
+      padding: 13px 8px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: white;
+      color: var(--blue);
+      font-weight: bold;
+    }
+
+    .tabs button.active {
+      background: var(--blue);
+      color: white;
+    }
+
+    .panel {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      color: var(--blue);
+      font-size: 19px;
+      margin-top: 0;
+    }
+
+    h3 {
+      color: var(--blue);
+      font-size: 15px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: bold;
+      margin: 13px 0 7px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      background: white;
+      color: var(--text);
+      font-family: inherit;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 85px;
+    }
+
+    button {
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .primary {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 8px;
+      background: var(--blue);
+      color: white;
+      font-weight: bold;
+      margin-top: 14px;
+    }
+
+    .yellow {
+      background: var(--yellow);
+      color: var(--blue);
+    }
+
+    .conversation {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px;
+      margin: 10px 0;
+      cursor: pointer;
+      overflow-wrap: anywhere;
+    }
+
+    .conversation.selected {
+      border: 2px solid var(--blue);
+      background: #F2F5F9;
+    }
+
+    .conversation strong {
+      color: var(--blue);
+    }
+
+    .conversation small {
+      display: block;
+      color: var(--muted);
+      margin-top: 5px;
+      line-height: 1.4;
+    }
+
+    .chat-window {
+      background: #F3F5F8;
+      border-radius: 10px;
+      padding: 12px;
+      min-height: 220px;
+      max-height: 350px;
+      overflow-y: auto;
+    }
+
+    .message {
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin: 9px 0;
+      max-width: 85%;
+      font-size: 13px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .message.shop {
+      background: white;
+      margin-right: auto;
+    }
+
+    .message.admin {
+      background: #DDE8F6;
+      margin-left: auto;
+    }
+
+    .message small {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      margin-top: 5px;
+    }
+
+    .offer-card {
+      border: 1px solid var(--border);
+      padding: 13px;
+      border-radius: 9px;
+      margin-top: 12px;
+    }
+
+    .offer-card strong {
+      color: var(--blue);
+    }
+
+    .offer-card small {
+      display: block;
+      color: var(--muted);
+      margin-top: 5px;
+      line-height: 1.5;
+    }
+
+    .offer-status {
+      display: inline-block;
+      margin-top: 9px;
+      padding: 5px 9px;
+      border-radius: 20px;
+      background: #E7F6EC;
+      color: #24733B;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    .offer-status.expired {
+      background: #FCE8E7;
+      color: var(--red);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .empty {
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+      padding: 20px 5px;
+    }
+
+    @media (min-width: 750px) {
+      .messaging-layout {
+        display: grid;
+        grid-template-columns: 300px 1fr;
+        gap: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <a href="admin.html">← Administration</a>
+  <h1>Communication NIGERLINK</h1>
+  <p>Messagerie et gestion des récompenses professionnelles</p>
+</header>
+
+<main>
+
+  <div class="notice">
+    <strong>Mode prototype :</strong> les messages et les récompenses sont
+    conservés uniquement dans le navigateur sur cet appareil.
+    Ils ne sont pas synchronisés avec les boutiques sur d'autres appareils.
+    Cette page ne dispose pas encore d'une authentification administrative sécurisée.
+  </div>
+
+  <div class="tabs">
+    <button id="messagesTab" class="active" type="button">
+      Messagerie
+    </button>
+
+    <button id="offersTab" type="button">
+      Récompenses
+    </button>
+  </div>
+
+  <section id="messagesSection">
+
+    <div class="panel">
+      <h2>Messagerie administrative</h2>
+      <p style="font-size:13px;color:#718096">
+        Sélectionnez une boutique pour consulter et préparer un échange.
+      </p>
+
+      <label for="shopSelect">Boutique</label>
+      <select id="shopSelect">
+        <option value="">Choisir une boutique</option>
+      </select>
+    </div>
+
+    <div class="messaging-layout">
+
+      <div class="panel">
+        <h3>Conversations</h3>
+        <div id="conversationList"></div>
+      </div>
+
+      <div class="panel">
+        <h3 id="chatTitle">Aucune conversation sélectionnée</h3>
+
+        <div class="chat-window" id="chatWindow" aria-live="polite">
+          <p class="empty">
+            Sélectionnez une boutique pour afficher les échanges.
+          </p>
+        </div>
+
+        <label for="messageInput">Votre message</label>
+
+        <textarea
+          id="messageInput"
+          maxlength="2000"
+          placeholder="Écrire un message à la boutique..."
+        ></textarea>
+
+        <button class="primary" id="sendButton" type="button">
+          Envoyer le message
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="offersSection" class="hidden">
+
+    <div class="panel">
+      <h2>Attribuer une récompense</h2>
+
+      <p style="font-size:13px;color:#718096">
+        Récompensez les boutiques selon leur mérite et leur engagement.
+      </p>
+
+      <label for="offerShop">Boutique bénéficiaire</label>
+      <select id="offerShop">
+        <option value="">Choisir une boutique</option>
+      </select>
+
+      <label for="offerDuration">Durée de gratuité</label>
+      <select id="offerDuration">
+        <option value="3">3 jours gratuits</option>
+        <option value="7">7 jours gratuits</option>
+        <option value="15">15 jours gratuits</option>
+        <option value="30">30 jours gratuits</option>
+      </select>
+
+      <label for="offerReason">Motif de la récompense</label>
+      <select id="offerReason">
+        <option value="Qualité du service client">Qualité du service client</option>
+        <option value="Fidélité à NIGERLINK">Fidélité à NIGERLINK</option>
+        <option value="Excellentes évaluations">Excellentes évaluations</option>
+        <option value="Respect des règles">Respect des règles</option>
+        <option value="Performance commerciale">Performance commerciale</option>
+        <option value="Autre mérite">Autre mérite</option>
+      </select>
+
+      <label for="offerMessage">Message personnalisé</label>
+      <textarea
+        id="offerMessage"
+        maxlength="1000"
+        placeholder="Félicitez la boutique et expliquez son avantage..."
+      ></textarea>
+
+      <button class="primary yellow" id="createOfferButton" type="button">
+        Enregistrer la récompense
+      </button>
+    </div>
+
+    <div class="panel">
+      <h2>Historique des récompenses</h2>
+      <div id="offersList"></div>
+    </div>
+
+  </section>
+
+</main>
+
+<script>
+  const STORAGE_KEY = "nigerlink_admin_messages";
+  const OFFERS_KEY = "nigerlink_admin_offers";
+  const REQUESTS_KEY = "nigerlink_requests";
+
+  let selectedShop = "";
+
+  function readStorage(key, fallback) {
+    try {
+      const value = localStorage.getItem(key);
+      return value === null ? fallback : JSON.parse(value);
+    } catch (error) {
+      return fallback;
+    }
+  }
+
+  function writeStorage(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+      return true;
+    } catch (error) {
+      alert("Impossible d'enregistrer les données sur cet appareil.");
+      return false;
+    }
+  }
+
+  function getShops() {
+    const data = readStorage(REQUESTS_KEY, []);
+
+    return Array.isArray(data)
+      ? data.filter(shop => shop.status === "Validée")
+      : [];
+  }
+
+  function getMessages() {
+    const data = readStorage(STORAGE_KEY, {});
+
+    return data && typeof data === "object" && !Array.isArray(data)
+      ? data
+      : {};
+  }
+
+  function getOffers() {
+    const data = readStorage(OFFERS_KEY, []);
+    return Array.isArray(data) ? data : [];
+  }
+
+  function showSection(section) {
+    const showMessages = section === "messages";
+
+    document.getElementById("messagesSection")
+      .classList.toggle("hidden", !showMessages);
+
+    document.getElementById("offersSection")
+      .classList.toggle("hidden", showMessages);
+
+    document.getElementById("messagesTab")
+      .classList.toggle("active", showMessages);
+
+    document.getElementById("offersTab")
+      .classList.toggle("active", !showMessages);
+  }
+
+  function loadShops() {
+    const shops = getShops();
+    const selectors = [
+      document.getElementById("shopSelect"),
+      document.getElementById("offerShop")
+    ];
+
+    selectors.forEach(select => {
+      const previousValue = select.value;
+      select.replaceChildren();
+
+      const first = document.createElement("option");
+      first.value = "";
+      first.textContent = "Choisir une boutique";
+      select.appendChild(first);
+
+      shops.forEach(shop => {
+        const option = document.createElement("option");
+        option.value = String(shop.id);
+        option.textContent = shop.businessName || "Boutique";
+        select.appendChild(option);
+      });
+
+      if (shops.some(shop => String(shop.id) === previousValue)) {
+        select.value = previousValue;
+      }
+    });
+
+    if (!shops.some(shop => String(shop.id) === selectedShop)) {
+      selectedShop = "";
+    }
+
+    document.getElementById("shopSelect").value = selectedShop;
+
+    renderConversations();
+    renderMessages();
+    renderOffers();
+  }
+
+  function selectShop() {
+    selectedShop = document.getElementById("shopSelect").value;
+
+    renderConversations();
+    renderMessages();
+  }
+
+  function renderConversations() {
+    const list = document.getElementById("conversationList");
+    const shops = getShops();
+    const messages = getMessages();
+
+    list.replaceChildren();
+
+    if (shops.length === 0) {
+      showEmpty(list, "Aucune boutique validée pour le moment.");
+      return;
+    }
+
+    shops.forEach(shop => {
+      const id = String(shop.id);
+      const card = document.createElement("div");
+
+      card.className = "conversation" +
+        (id === selectedShop ? " selected" : "");
+
+      const name = document.createElement("strong");
+      name.textContent = shop.businessName || "Boutique";
+
+      const preview = document.createElement("small");
+      const history = Array.isArray(messages[id]) ? messages[id] : [];
+      const lastMessage = history[history.length - 1];
+
+      preview.textContent = lastMessage
+        ? (lastMessage.sender === "admin" ? "Vous : " : "Boutique : ") +
+          lastMessage.text
+        : "Aucun échange enregistré";
+
+      card.append(name, preview);
+
+      card.addEventListener("click", () => {
+        selectedShop = id;
+        document.getElementById("shopSelect").value = id;
+        renderConversations();
+        renderMessages();
+      });
+
+      list.appendChild(card);
+    });
+  }
+
+  function renderMessages() {
+    const windowChat = document.getElementById("chatWindow");
+    const title = document.getElementById("chatTitle");
+
+    windowChat.replaceChildren();
+
+    const shop = getShops().find(
+      item => String(item.id) === selectedShop
+    );
+
+    if (!shop) {
+      title.textContent = "Aucune conversation sélectionnée";
+      showEmpty(windowChat, "Sélectionnez une boutique pour afficher les échanges.");
+      return;
+    }
+
+    title.textContent = shop.businessName || "Boutique";
+
+    const messages = getMessages();
+    const history = Array.isArray(messages[selectedShop])
+      ? messages[selectedShop]
+      : [];
+
+    if (history.length === 0) {
+      showEmpty(windowChat, "Aucun message enregistré pour le moment.");
+      return;
+    }
+
+    history.forEach(message => {
+      const bubble = document.createElement("div");
+
+      bubble.className = "message " +
+        (message.sender === "admin" ? "admin" : "shop");
+
+      bubble.appendChild(
+        document.createTextNode(message.text || "")
+      );
+
+      const date = document.createElement("small");
+      date.textContent = message.date || "";
+
+      bubble.appendChild(date);
+      windowChat.appendChild(bubble);
+    });
+
+    windowChat.scrollTop = windowChat.scrollHeight;
+  }
+
+  function showEmpty(container, text) {
+    const message = document.createElement("p");
+    message.className = "empty";
+    message.textContent = text;
+    container.appendChild(message);
+  }
+
+  function sendMessage() {
+    if (!selectedShop) {
+      alert("Sélectionnez d'abord une boutique.");
+      return;
+    }
+
+    const shopExists = getShops().some(
+      shop => String(shop.id) === selectedShop
+    );
+
+    if (!shopExists) {
+      alert("Cette boutique n'est plus disponible.");
+      loadShops();
+      return;
+    }
+
+    const input = document.getElementById("messageInput");
+    const text = input.value.trim();
+
+    if (!text) {
+      alert("Écrivez un message.");
+      return;
+    }
+
+    const messages = getMessages();
+
+    if (!Array.isArray(messages[selectedShop])) {
+      messages[selectedShop] = [];
+    }
+
+    messages[selectedShop].push({
+      sender: "admin",
+      text: text,
+      date: new Date().toLocaleString("fr-FR")
+    });
+
+    if (!writeStorage(STORAGE_KEY, messages)) return;
+
+    input.value = "";
+
+    renderMessages();
+    renderConversations();
+
+    alert("Message enregistré dans le prototype local.");
+  }
+
+  function parseFrenchDate(dateString) {
+    if (!dateString) return null;
+
+    const parts = dateString.split("/");
+
+    if (parts.length !== 3) return null;
+
+    const day = Number(parts[0]);
+    const month = Number(parts[1]);
+    const year = Number(parts[2]);
+
+    const date = new Date(year, month - 1, day, 23, 59, 59);
+
+    if (
+      date.getDate() !== day ||
+      date.getMonth() !== month - 1 ||
+      date.getFullYear() !== year
+    ) {
+      return null;
+    }
+
+    return date;
+  }
+
+  function createOffer() {
+    const shopId = document.getElementById("offerShop").value;
+    const duration = Number(
+      document.getElementById("offerDuration").value
+    );
+    const reason = document.getElementById("offerReason").value;
+    const message = document.getElementById("offerMessage").value.trim();
+
+    if (!shopId) {
+      alert("Choisissez une boutique.");
+      return;
+    }
+
+    const shop = getShops().find(
+      item => String(item.id) === shopId
+    );
+
+    if (!shop) {
+      alert("Cette boutique n'est plus disponible.");
+      loadShops();
+      return;
+    }
+
+    const start = new Date();
+    const end = new Date(start);
+
+    end.setDate(end.getDate() + duration);
+
+    const offers = getOffers();
+
+    offers.unshift({
+      id: Date.now(),
+      shopId: shopId,
+      shopName: shop.businessName || "Boutique",
+      duration: duration,
+      reason: reason,
+      message: message,
+      start: start.toLocaleDateString("fr-FR"),
+      end: end.toLocaleDateString("fr-FR")
+    });
+
+    if (!writeStorage(OFFERS_KEY, offers)) return;
+
+    document.getElementById("offerMessage").value = "";
+
+    renderOffers();
+
+    alert("Récompense enregistrée dans le prototype local.");
+  }
+
+  function renderOffers() {
+    const list = document.getElementById("offersList");
+    const offers = getOffers();
+
+    list.replaceChildren();
+
+    if (offers.length === 0) {
+      showEmpty(list, "Aucune récompense enregistrée.");
+      return;
+    }
+
+    offers.forEach(offer => {
+      const card = document.createElement("div");
+      card.className = "offer-card";
+
+      const title = document.createElement("strong");
+      title.textContent = offer.shopName || "Boutique";
+
+      const details = document.createElement("p");
+      details.textContent =
+        offer.duration + " jours gratuits — " + (offer.reason || "");
+
+      const dates = document.createElement("small");
+      dates.textContent =
+        "Début : " + (offer.start || "Non précisé") +
+        " | Fin : " + (offer.end || "Non précisée");
+
+      const message = document.createElement("small");
+      message.textContent =
+        offer.message || "Aucun message personnalisé.";
+
+      const status = document.createElement("span");
+      status.className = "offer-status";
+
+      const endDate = parseFrenchDate(offer.end);
+
+      if (endDate && endDate < new Date()) {
+        status.classList.add("expired");
+        status.textContent = "Offre terminée";
+      } else {
+        status.textContent = "Offre enregistrée";
+      }
+
+      card.append(title, details, dates, message, status);
+      list.appendChild(card);
+    });
+  }
+
+  document.getElementById("messagesTab")
+    .addEventListener("click", () => showSection("messages"));
+
+  document.getElementById("offersTab")
+    .addEventListener("click", () => showSection("offers"));
+
+  document.getElementById("shopSelect")
+    .addEventListener("change", selectShop);
+
+  document.getElementById("sendButton")
+    .addEventListener("click", sendMessage);
+
+  document.getElementById("createOfferButton")
+    .addEventListener("click", createOffer);
+
+  window.addEventListener("storage", function(event) {
+    if (
+      event.key === REQUESTS_KEY ||
+      event.key === STORAGE_KEY ||
+      event.key === OFFERS_KEY
+    ) {
+      loadShops();
+    }
+  });
+
+  loadShops();
+</script>
+
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./service-worker.js")
+        .catch(error => {
+          console.error("Erreur Service Worker :", error);
+        });
+    });
+  }
+</script>
+
+</body>
+</html>

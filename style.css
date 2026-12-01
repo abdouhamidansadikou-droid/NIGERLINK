@@ -1,0 +1,405 @@
+
+:root {
+  --blue: #172D49;
+  --yellow: #FFC928;
+  --red: #E53935;
+  --background: #F8F9FB;
+  --white: #FFFFFF;
+  --text: #263445;
+  --muted: #758195;
+  --border: #E5EAF0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--background);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.5;
+  padding-bottom: 80px;
+}
+
+header {
+  background: var(--blue);
+  color: var(--white);
+  padding: 22px 18px;
+  border-bottom: 4px solid var(--yellow);
+}
+
+header h1 {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+header p {
+  color: var(--yellow);
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+main {
+  width: 100%;
+  max-width: 900px;
+  margin: auto;
+  padding: 18px 15px;
+}
+
+section {
+  margin-bottom: 27px;
+}
+
+h2 {
+  color: var(--blue);
+  font-size: 19px;
+  margin-bottom: 13px;
+}
+
+h3 {
+  font-size: 16px;
+}
+
+.hero {
+  background: var(--white);
+  padding: 20px 16px;
+  border-radius: 14px;
+  border-left: 4px solid var(--yellow);
+  margin-bottom: 25px;
+}
+
+.hero h2 {
+  font-size: 22px;
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.search-box {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  height: 43px;
+  padding: 0 11px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+  outline: none;
+}
+
+.search-box input:focus {
+  border-color: var(--blue);
+}
+
+.search-box button {
+  flex-shrink: 0;
+  padding: 0 13px;
+}
+
+button {
+  background: var(--blue);
+  color: var(--white);
+  border: none;
+  border-radius: 8px;
+  padding: 11px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:active {
+  opacity: 0.8;
+}
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.category {
+  background: var(--white);
+  color: var(--blue);
+  border: 1px solid var(--border);
+  border-bottom: 3px solid var(--yellow);
+  border-radius: 11px;
+  min-height: 62px;
+  padding: 12px 8px;
+  font-size: 14px;
+}
+
+.category.active {
+  background: var(--blue);
+  color: var(--yellow);
+  border-color: var(--blue);
+}
+
+.filter-section select {
+  width: 100%;
+  min-height: 44px;
+  background: var(--white);
+  color: var(--text);
+}
+
+.business-list,
+.product-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.business-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--blue);
+  border-radius: 13px;
+  padding: 16px;
+  min-height: 95px;
+  box-shadow: 0 2px 7px rgba(23, 45, 73, 0.04);
+}
+
+.business-card h3 {
+  color: var(--blue);
+  margin-bottom: 4px;
+}
+
+.business-card p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.business-card span {
+  display: inline-block;
+  color: var(--red);
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 7px;
+}
+
+.business-card .trust-badge {
+  display: inline-block;
+  margin: 8px 5px 0 0;
+  padding: 3px 7px;
+  border-radius: 5px;
+  background: #edf4ff;
+  color: var(--blue);
+  font-size: 11px;
+}
+
+.business-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 13px;
+}
+
+.business-actions button,
+.business-actions a {
+  display: inline-block;
+  padding: 8px 10px;
+  border-radius: 7px;
+  font-size: 12px;
+  text-decoration: none;
+  text-align: center;
+}
+
+.follow-button {
+  background: var(--yellow);
+  color: var(--blue);
+}
+
+.follow-button.following {
+  background: var(--blue);
+  color: var(--white);
+}
+
+.details-button {
+  background: #edf1f6;
+  color: var(--blue);
+}
+
+.share-button {
+  background: #e9f5ed;
+  color: #216b3b;
+}
+
+.report-button {
+  background: #fff0ef;
+  color: var(--red);
+}
+
+.follow-count {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 7px;
+}
+
+.section-note,
+.empty-section {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.empty-section {
+  padding: 15px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.product-card {
+  background: var(--white);
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.product-card h3 {
+  color: var(--blue);
+  margin-bottom: 5px;
+}
+
+.product-card p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.product-card span {
+  display: block;
+  margin-top: 7px;
+  color: var(--red);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+#emptyMessage {
+  text-align: center;
+  color: var(--muted);
+  padding: 20px;
+}
+
+.join-section {
+  background: var(--blue);
+  color: var(--white);
+  padding: 22px 17px;
+  border-radius: 14px;
+  border-bottom: 4px solid var(--yellow);
+  text-align: center;
+}
+
+.join-section h2 {
+  color: var(--yellow);
+}
+
+.join-section p {
+  font-size: 13px;
+  color: var(--white);
+  margin-bottom: 14px;
+}
+
+.join-section button {
+  background: var(--yellow);
+  color: var(--blue);
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  min-height: 65px;
+  background: var(--blue);
+  border-top: 3px solid var(--yellow);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 8px 3px;
+  z-index: 1000;
+}
+
+.bottom-nav a {
+  color: var(--white);
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+  padding: 8px 3px;
+}
+
+.bottom-nav a:hover {
+  color: var(--yellow);
+}
+
+input,
+textarea,
+select {
+  font-family: inherit;
+  max-width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 11px;
+  font-size: 14px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 100px;
+  resize: vertical;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 380px) {
+  main {
+    padding: 14px 10px;
+  }
+
+  .bottom-nav a {
+    font-size: 10px;
+  }
+
+  .search-box {
+    flex-direction: column;
+  }
+
+  .search-box button {
+    width: 100%;
+    min-height: 40px;
+  }
+}
+
+@media (min-width: 700px) {
+  .business-list,
+  .product-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .categories {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .bottom-nav a {
+    font-size: 14px;
+  }
+}
+

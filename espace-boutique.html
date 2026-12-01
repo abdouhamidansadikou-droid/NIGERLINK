@@ -1,0 +1,637 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#172D49">
+  <meta name="description" content="Espace professionnel des boutiques NIGERLINK.">
+  <title>Espace boutique | NIGERLINK</title>
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    :root {
+      --blue: #172D49;
+      --yellow: #FFC928;
+      --red: #E53935;
+      --background: #F8F9FB;
+      --text: #263445;
+      --muted: #718096;
+      --border: #E5EAF0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--background);
+      color: var(--text);
+    }
+
+    header {
+      background: var(--blue);
+      color: white;
+      padding: 20px;
+    }
+
+    header a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    header h1 {
+      margin: 15px 0 5px;
+      font-size: 23px;
+    }
+
+    header p {
+      margin: 0;
+      font-size: 13px;
+      opacity: .85;
+    }
+
+    main {
+      max-width: 950px;
+      margin: auto;
+      padding: 18px;
+    }
+
+    .notice {
+      background: #FFF4D2;
+      border: 1px solid #F2D77E;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .panel {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      color: var(--blue);
+      font-size: 19px;
+      margin-top: 0;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: bold;
+      margin: 13px 0 7px;
+    }
+
+    select, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      background: white;
+      color: var(--text);
+      font-family: inherit;
+    }
+
+    textarea {
+      min-height: 85px;
+      resize: vertical;
+    }
+
+    button {
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .primary {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 8px;
+      background: var(--blue);
+      color: white;
+      font-weight: bold;
+      margin-top: 12px;
+    }
+
+    .primary:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tabs button {
+      flex: 1;
+      padding: 13px 8px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: white;
+      color: var(--blue);
+      font-weight: bold;
+    }
+
+    .tabs button.active {
+      background: var(--blue);
+      color: white;
+    }
+
+    .chat-window {
+      background: #F3F5F8;
+      border-radius: 10px;
+      padding: 12px;
+      min-height: 220px;
+      max-height: 380px;
+      overflow-y: auto;
+    }
+
+    .message {
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin: 9px 0;
+      max-width: 85%;
+      font-size: 13px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .message.admin {
+      background: #DDE8F6;
+      margin-right: auto;
+    }
+
+    .message.shop {
+      background: white;
+      margin-left: auto;
+    }
+
+    .message small {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      margin-top: 5px;
+    }
+
+    .offer-card {
+      border: 1px solid var(--border);
+      padding: 14px;
+      border-radius: 10px;
+      margin-top: 12px;
+    }
+
+    .offer-card strong {
+      color: var(--blue);
+    }
+
+    .offer-card small {
+      display: block;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 5px 9px;
+      border-radius: 20px;
+      background: #E7F6EC;
+      color: #24733B;
+      font-size: 11px;
+      font-weight: bold;
+      margin-top: 8px;
+    }
+
+    .status.expired {
+      background: #FCE8E7;
+      color: var(--red);
+    }
+
+    .empty {
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+      padding: 20px 5px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (min-width: 700px) {
+      .reply-layout {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 10px;
+        align-items: end;
+      }
+
+      .reply-layout .primary {
+        width: 150px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <a href="boutique.html">← Retour aux boutiques</a>
+  <h1>Mon espace professionnel</h1>
+  <p>Messagerie et récompenses NIGERLINK</p>
+</header>
+
+<main>
+
+  <div class="notice">
+    <strong>Version prototype :</strong> cet espace fonctionne uniquement
+    avec les données enregistrées dans le navigateur sur cet appareil.
+    Le choix d'une boutique ne constitue pas une authentification sécurisée.
+    Les échanges ne sont pas encore synchronisés entre plusieurs appareils.
+  </div>
+
+  <section class="panel">
+    <h2>Identification de la boutique</h2>
+
+    <label for="shopSelect">Sélectionnez votre boutique</label>
+    <select id="shopSelect">
+      <option value="">Choisir une boutique validée</option>
+    </select>
+  </section>
+
+  <div class="tabs">
+    <button id="messagesTab" class="active" type="button">
+      Messagerie
+    </button>
+
+    <button id="offersTab" type="button">
+      Mes récompenses
+    </button>
+  </div>
+
+  <section id="messagesSection">
+    <div class="panel">
+      <h2>Mes échanges avec NIGERLINK</h2>
+
+      <div class="chat-window" id="chatWindow" aria-live="polite">
+        <p class="empty">
+          Sélectionnez votre boutique pour consulter vos messages.
+        </p>
+      </div>
+
+      <label for="messageInput">Votre réponse</label>
+
+      <div class="reply-layout">
+        <textarea
+          id="messageInput"
+          maxlength="2000"
+          placeholder="Écrivez votre réponse à l'administration..."
+        ></textarea>
+
+        <button class="primary" id="sendButton" type="button">
+          Envoyer
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section id="offersSection" class="hidden">
+    <div class="panel">
+      <h2>Mes récompenses professionnelles</h2>
+
+      <p style="font-size:13px;color:#718096">
+        Retrouvez ici les avantages qui vous ont été attribués par
+        l'administration NIGERLINK.
+      </p>
+
+      <div id="offersList">
+        <p class="empty">Sélectionnez une boutique.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  const STORAGE_KEY = "nigerlink_admin_messages";
+  const OFFERS_KEY = "nigerlink_admin_offers";
+  const REQUESTS_KEY = "nigerlink_requests";
+
+  const shopSelect = document.getElementById("shopSelect");
+  const chatWindow = document.getElementById("chatWindow");
+  const messageInput = document.getElementById("messageInput");
+  const offersList = document.getElementById("offersList");
+
+  let selectedShop = "";
+
+  function readStorage(key, fallback) {
+    try {
+      const data = JSON.parse(localStorage.getItem(key));
+      return data === null ? fallback : data;
+    } catch (error) {
+      return fallback;
+    }
+  }
+
+  function getShops() {
+    const data = readStorage(REQUESTS_KEY, []);
+
+    return Array.isArray(data)
+      ? data.filter(shop => shop.status === "Validée")
+      : [];
+  }
+
+  function getMessages() {
+    const data = readStorage(STORAGE_KEY, {});
+
+    return data && typeof data === "object" && !Array.isArray(data)
+      ? data
+      : {};
+  }
+
+  function getOffers() {
+    const data = readStorage(OFFERS_KEY, []);
+    return Array.isArray(data) ? data : [];
+  }
+
+  function loadShops() {
+    const previousSelection = selectedShop;
+    const shops = getShops();
+
+    shopSelect.replaceChildren();
+
+    const first = document.createElement("option");
+    first.value = "";
+    first.textContent = "Choisir une boutique validée";
+    shopSelect.appendChild(first);
+
+    shops.forEach(shop => {
+      const option = document.createElement("option");
+      option.value = String(shop.id);
+      option.textContent = shop.businessName || "Boutique";
+      shopSelect.appendChild(option);
+    });
+
+    const stillExists = shops.some(
+      shop => String(shop.id) === previousSelection
+    );
+
+    if (stillExists) {
+      shopSelect.value = previousSelection;
+    } else {
+      selectedShop = "";
+      shopSelect.value = "";
+    }
+
+    renderMessages();
+    renderOffers();
+  }
+
+  function showSection(section) {
+    const showMessages = section === "messages";
+
+    document.getElementById("messagesSection")
+      .classList.toggle("hidden", !showMessages);
+
+    document.getElementById("offersSection")
+      .classList.toggle("hidden", showMessages);
+
+    document.getElementById("messagesTab")
+      .classList.toggle("active", showMessages);
+
+    document.getElementById("offersTab")
+      .classList.toggle("active", !showMessages);
+  }
+
+  function renderMessages() {
+    chatWindow.replaceChildren();
+
+    if (!selectedShop) {
+      showEmptyMessage(
+        chatWindow,
+        "Sélectionnez une boutique pour consulter vos messages."
+      );
+      return;
+    }
+
+    const messages = getMessages();
+    const history = Array.isArray(messages[selectedShop])
+      ? messages[selectedShop]
+      : [];
+
+    if (history.length === 0) {
+      showEmptyMessage(chatWindow, "Aucun message pour le moment.");
+      return;
+    }
+
+    history.forEach(message => {
+      const bubble = document.createElement("div");
+
+      bubble.className = "message " +
+        (message.sender === "admin" ? "admin" : "shop");
+
+      bubble.appendChild(
+        document.createTextNode(message.text || "")
+      );
+
+      const date = document.createElement("small");
+
+      date.textContent =
+        (message.sender === "admin" ? "Administration" : "Votre boutique") +
+        " — " + (message.date || "");
+
+      bubble.appendChild(date);
+      chatWindow.appendChild(bubble);
+    });
+
+    chatWindow.scrollTop = chatWindow.scrollHeight;
+  }
+
+  function showEmptyMessage(container, text) {
+    const message = document.createElement("p");
+    message.className = "empty";
+    message.textContent = text;
+    container.appendChild(message);
+  }
+
+  function sendReply() {
+    if (!selectedShop) {
+      alert("Sélectionnez d'abord votre boutique.");
+      return;
+    }
+
+    const text = messageInput.value.trim();
+
+    if (!text) {
+      alert("Écrivez votre message avant de l'envoyer.");
+      return;
+    }
+
+    const messages = getMessages();
+
+    if (!Array.isArray(messages[selectedShop])) {
+      messages[selectedShop] = [];
+    }
+
+    messages[selectedShop].push({
+      sender: "shop",
+      text: text,
+      date: new Date().toLocaleString("fr-FR")
+    });
+
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
+    } catch (error) {
+      alert("Impossible d'enregistrer votre réponse sur cet appareil.");
+      return;
+    }
+
+    messageInput.value = "";
+    renderMessages();
+
+    alert("Réponse enregistrée sur cet appareil.");
+  }
+
+  function parseFrenchDate(dateString) {
+    if (!dateString) return null;
+
+    const parts = dateString.split("/");
+
+    if (parts.length !== 3) return null;
+
+    const day = Number(parts[0]);
+    const month = Number(parts[1]);
+    const year = Number(parts[2]);
+
+    const date = new Date(year, month - 1, day, 23, 59, 59);
+
+    if (
+      date.getFullYear() !== year ||
+      date.getMonth() !== month - 1 ||
+      date.getDate() !== day
+    ) {
+      return null;
+    }
+
+    return date;
+  }
+
+  function renderOffers() {
+    offersList.replaceChildren();
+
+    if (!selectedShop) {
+      showEmptyMessage(offersList, "Sélectionnez une boutique.");
+      return;
+    }
+
+    const offers = getOffers().filter(
+      offer => String(offer.shopId) === selectedShop
+    );
+
+    if (offers.length === 0) {
+      showEmptyMessage(
+        offersList,
+        "Aucune récompense ne vous a encore été attribuée."
+      );
+      return;
+    }
+
+    offers.forEach(offer => {
+      const card = document.createElement("div");
+      card.className = "offer-card";
+
+      const title = document.createElement("strong");
+      title.textContent = "Récompense NIGERLINK";
+
+      const duration = document.createElement("p");
+      duration.textContent =
+        (offer.duration || 0) + " jours de gratuité";
+
+      const reason = document.createElement("small");
+      reason.textContent =
+        "Motif : " + (offer.reason || "Non précisé");
+
+      const dates = document.createElement("small");
+      dates.textContent =
+        "Début : " + (offer.start || "Non précisé") +
+        " | Fin : " + (offer.end || "Non précisée");
+
+      const message = document.createElement("small");
+      message.textContent =
+        offer.message || "Aucun message personnalisé.";
+
+      const status = document.createElement("span");
+      status.className = "status";
+
+      const endDate = parseFrenchDate(offer.end);
+
+      if (endDate && endDate < new Date()) {
+        status.classList.add("expired");
+        status.textContent = "Offre terminée";
+      } else {
+        status.textContent = "Offre enregistrée";
+      }
+
+      card.append(title, duration, reason, dates, message, status);
+      offersList.appendChild(card);
+    });
+  }
+
+  shopSelect.addEventListener("change", function() {
+    selectedShop = shopSelect.value;
+    renderMessages();
+    renderOffers();
+  });
+
+  document.getElementById("messagesTab")
+    .addEventListener("click", () => showSection("messages"));
+
+  document.getElementById("offersTab")
+    .addEventListener("click", () => showSection("offers"));
+
+  document.getElementById("sendButton")
+    .addEventListener("click", sendReply);
+
+  window.addEventListener("storage", function(event) {
+    if (
+      event.key === STORAGE_KEY ||
+      event.key === OFFERS_KEY ||
+      event.key === REQUESTS_KEY
+    ) {
+      loadShops();
+    }
+  });
+
+  loadShops();
+</script>
+
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./service-worker.js")
+        .catch(error => {
+          console.error("Erreur Service Worker :", error);
+        });
+    });
+  }
+</script>
+
+</body>
+</html>

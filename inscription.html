@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#172D49">
+  <meta name="description" content="Inscription des professionnels sur NIGERLINK">
+
+  <title>Inscription professionnelle | NIGERLINK</title>
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <header class="header">
+    <a class="logo" href="index.html">NIGER<span>LINK</span></a>
+    <p>Rejoignez le commerce nigérien connecté.</p>
+  </header>
+
+  <main class="container">
+
+    <section class="welcome">
+      <p class="eyebrow">ESPACE PROFESSIONNEL</p>
+      <h1>Présentez votre activité sur NIGERLINK.</h1>
+      <p>Renseignez les informations de votre entreprise ou de votre commerce.</p>
+    </section>
+
+    <form id="professionalForm">
+
+      <label for="businessName">Nom de l'activité</label>
+      <input
+        id="businessName"
+        name="businessName"
+        type="text"
+        maxlength="100"
+        required
+        placeholder="Ex. Boutique du Sahel"
+      >
+
+      <label for="ownerName">Nom du responsable</label>
+      <input
+        id="ownerName"
+        name="ownerName"
+        type="text"
+        maxlength="100"
+        required
+        placeholder="Votre nom complet"
+      >
+
+      <label for="businessType">Type d'activité</label>
+      <select id="businessType" name="businessType" required>
+        <option value="">Choisir une catégorie</option>
+        <option>Commerce</option>
+        <option>Restauration</option>
+        <option>Services</option>
+        <option>Entreprise</option>
+        <option>Artisanat</option>
+        <option>Autre</option>
+      </select>
+
+      <label for="city">Ville</label>
+      <input
+        id="city"
+        name="city"
+        type="text"
+        maxlength="80"
+        required
+        placeholder="Ex. Tahoua"
+      >
+
+      <label for="phone">Téléphone</label>
+      <input
+        id="phone"
+        name="phone"
+        type="tel"
+        maxlength="25"
+        required
+        placeholder="Ex. 90 00 00 00"
+      >
+
+      <label for="description">Description de l'activité</label>
+      <textarea
+        id="description"
+        name="description"
+        maxlength="1000"
+        required
+        placeholder="Présentez brièvement votre activité"
+      ></textarea>
+
+      <button type="submit" id="submitButton">
+        Envoyer ma demande
+      </button>
+
+    </form>
+
+    <div id="successMessage" hidden>
+      <h2>Demande enregistrée avec succès !</h2>
+      <p>
+        Merci de votre intérêt pour NIGERLINK.
+        Votre demande est conservée sur cet appareil
+        et sera examinée par l'administration.
+      </p>
+      <a href="index.html">Retour à l'accueil</a>
+    </div>
+
+  </main>
+
+  <nav class="bottom-nav">
+
+    <a href="index.html">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none"
+        stroke="currentColor" stroke-width="2">
+        <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/>
+      </svg>
+      <span>Accueil</span>
+    </a>
+
+    <a href="index.html#categories">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none"
+        stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="m16 16 5 5"/>
+      </svg>
+      <span>Explorer</span>
+    </a>
+
+    <a href="boutique.html">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none"
+        stroke="currentColor" stroke-width="2">
+        <path d="M3 9h18l-2 12H5L3 9z"/>
+        <path d="M3 9 6 3h12l3 6M9 9a3 3 0 0 0 6 0"/>
+      </svg>
+      <span>Boutique</span>
+    </a>
+
+    <a href="decouvrir.html">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none"
+        stroke="currentColor" stroke-width="2">
+        <path d="M4 4h16v16H4z"/>
+        <path d="M8 8h8M8 12h8M8 16h5"/>
+      </svg>
+      <span>Découvrir</span>
+    </a>
+
+    <a href="inscription.html">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none"
+        stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="8" r="4"/>
+        <path d="M4 21a8 8 0 0 1 16 0"/>
+      </svg>
+      <span>Mon compte</span>
+    </a>
+
+  </nav>
+
+  <script>
+    const form = document.getElementById("professionalForm");
+    const successMessage = document.getElementById("successMessage");
+    const submitButton = document.getElementById("submitButton");
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      if (submitButton.disabled) return;
+
+      const professional = {
+        id: Date.now(),
+        businessName: document.getElementById("businessName").value.trim(),
+        ownerName: document.getElementById("ownerName").value.trim(),
+        businessType: document.getElementById("businessType").value,
+        city: document.getElementById("city").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        description: document.getElementById("description").value.trim(),
+        date: new Date().toLocaleString("fr-FR"),
+        status: "En attente"
+      };
+
+      if (
+        !professional.businessName ||
+        !professional.ownerName ||
+        !professional.city ||
+        !professional.phone ||
+        !professional.description
+      ) {
+        alert("Veuillez remplir correctement tous les champs.");
+        return;
+      }
+
+      submitButton.disabled = true;
+      submitButton.textContent = "Enregistrement...";
+
+      try {
+        const storedData = localStorage.getItem("nigerlink_requests");
+        const requests = storedData ? JSON.parse(storedData) : [];
+
+        if (!Array.isArray(requests)) {
+          throw new Error("Données invalides");
+        }
+
+        requests.push(professional);
+
+        localStorage.setItem(
+          "nigerlink_requests",
+          JSON.stringify(requests)
+        );
+
+        form.hidden = true;
+        successMessage.hidden = false;
+
+      } catch (error) {
+        alert(
+          "Impossible d'enregistrer la demande sur cet appareil. Vérifiez l'espace de stockage et réessayez."
+        );
+
+        submitButton.disabled = false;
+        submitButton.textContent = "Envoyer ma demande";
+      }
+    });
+  </script>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function() {
+        navigator.serviceWorker.register("./service-worker.js")
+          .catch(function(error) {
+            console.error("Erreur Service Worker :", error);
+          });
+      });
+    }
+  </script>
+
+</body>
+</html>
+
